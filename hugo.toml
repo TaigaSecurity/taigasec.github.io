@@ -1,0 +1,76 @@
+baseURL = "https://taigasec.github.io/"
+title = "TaigaSec"
+theme = "PaperMod"
+languageCode = "ru-RU"
+defaultContentLanguage = "ru"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # JSON нужен для поиска
+
+[params]
+  description = "Кибербез из глубины Сибири: эксперименты с серверами, свои тулзы, CTF и разборы атак."
+  author = "taigasec"
+  defaultTheme = "dark"
+  disableThemeToggle = false
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowShareButtons = false
+  ShowWordCount = false
+  ShowRssButtonInSectionTermList = true
+  hideFooter = false
+
+  [params.homeInfoParams]
+    Title = "taigasec >_"
+    Content = "Безопасность из глубины Сибири. Ставлю ловушки на серверы, пишу свои сканеры, разбираю CTF и объясняю сложное простыми словами."
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/taigasec"
+
+  [[params.socialIcons]]
+    name = "telegram"
+    url = "https://t.me/taigasec"
+
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+  [params.label]
+    text = "taigasec"
+
+[menu]
+  [[menu.main]]
+    name = "Статьи"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    name = "Теги"
+    url = "/tags/"
+    weight = 20
+  [[menu.main]]
+    name = "Архив"
+    url = "/archives/"
+    weight = 30
+  [[menu.main]]
+    name = "Поиск"
+    url = "/search/"
+    weight = 40
+  [[menu.main]]
+    name = "Обо мне"
+    url = "/about/"
+    weight = 50
+
+[markup]
+  [markup.highlight]
+    style = "monokai"
+    noClasses = true
+  [markup.goldmark.renderer]
+    unsafe = false
