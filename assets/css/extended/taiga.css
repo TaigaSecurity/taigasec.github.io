@@ -1,80 +1,272 @@
-/* taigasec: таёжная палитра поверх PaperMod */
+/*
+  taigasec — «Топокарта».
+  Блог как полевой журнал: горизонтали тайги на фоне, координаты Томска
+  в шапке, треугольники-геодезические знаки вместо маркеров, янтарь как
+  карандашные пометки на карте. Внешних шрифтов и запросов нет.
+*/
 
 :root {
-  --taiga: rgb(46, 125, 70);       /* хвойный зелёный */
-  --taiga-bright: rgb(92, 196, 120);
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  --main-width: 680px;
 }
 
-/* Тёмная тема: ночная тайга */
+/* Ночная карта */
 :root[data-theme="dark"] {
-  --theme: rgb(14, 20, 16);
-  --entry: rgb(22, 31, 25);
-  --primary: rgb(220, 232, 222);
-  --secondary: rgb(140, 160, 145);
-  --tertiary: rgb(40, 56, 45);
-  --content: rgb(200, 214, 203);
-  --code-block-bg: rgb(10, 15, 12);
-  --code-bg: rgb(30, 42, 34);
-  --border: rgb(34, 48, 38);
+  --theme: #101611;
+  --entry: #141b15;
+  --primary: #e4ebe5;
+  --secondary: #8d9c90;
+  --tertiary: #2a382c;
+  --content: #c9d4cb;
+  --code-block-bg: #0b100c;
+  --code-bg: #1a241c;
+  --border: #223024;
+  --mark: #d9a55b;      /* янтарный карандаш */
+  --ridge: #4f7a55;     /* хвойный */
+  --topo: url("/topo-dark.svg");
 }
 
-/* Моноширинный шрифт для заголовков и логотипа */
-.logo a,
-h1, h2, h3,
-.entry-header h2,
-.home-info .entry-content {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+/* Бумажная карта */
+:root[data-theme="light"] {
+  --theme: #f3efe4;
+  --entry: #f3efe4;
+  --primary: #1f2a21;
+  --secondary: #5e6a5f;
+  --tertiary: #d8cfb8;
+  --content: #29332b;
+  --code-bg: #e9e2d0;
+  --border: #ddd4be;
+  --mark: #9a5512;
+  --ridge: #3f6b46;
+  --topo: url("/topo-light.svg");
 }
 
-/* Логотип с мигающим курсором */
+body,
+:root[data-theme] body.list {
+  background-color: var(--theme);
+  background-image: var(--topo);
+  background-size: 900px 900px;
+  background-attachment: fixed;
+}
+
+/* ---------- Шапка ---------- */
+
+.header {
+  background: var(--theme);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo a {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mark);
+  letter-spacing: 0.02em;
+}
 .logo a::after {
-  content: "_";
-  color: var(--taiga-bright);
-  animation: taiga-blink 1.1s steps(1) infinite;
+  content: "56.48°N 84.95°E";
+  margin-inline-start: 14px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--secondary);
+  letter-spacing: 0.04em;
 }
-@keyframes taiga-blink { 50% { opacity: 0; } }
 
-/* Акцентный цвет для ссылок и заголовков статей */
-.post-content a,
-.toc a {
-  color: var(--taiga-bright);
+#menu a {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--secondary);
+}
+#menu a:hover { color: var(--primary); }
+#menu .active {
+  color: var(--primary);
+  border-bottom: 1px dashed var(--mark);
+}
+
+@media (max-width: 600px) {
+  .logo a::after { display: none; }
+}
+
+/* ---------- Главная ---------- */
+
+.first-entry {
+  min-height: 0;
+  margin: 56px 0 40px;
+}
+.first-entry .entry-header::before {
+  content: "журнал наблюдений · томск";
+  display: block;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--mark);
+  margin-bottom: 10px;
+}
+.first-entry .entry-header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--primary);
+}
+.home-info .entry-content {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--content);
+  max-width: 34em;
+}
+.home-info .entry-content p { margin-bottom: 0.6em; }
+.social-icons a svg { color: var(--secondary); }
+.social-icons a:hover svg { color: var(--mark); }
+
+/* Список записей: без карточек, разделитель пунктиром, как поля журнала */
+.post-entry {
+  background: color-mix(in srgb, var(--theme) 82%, transparent);
+  border: none;
+  border-top: 1px dashed var(--tertiary);
+  border-radius: 0;
+  padding: 20px 0 20px 26px;
+  margin: 0;
+  transition: none;
+}
+.post-entry:hover,
+.post-entry:focus-within { transform: none; }
+
+/* Геодезический треугольник у каждой записи */
+.post-entry::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 28px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 10px solid var(--ridge);
+}
+.post-entry:hover::before { border-bottom-color: var(--mark); }
+.post-entry:hover .entry-header h2 { color: var(--mark); }
+
+.entry-header h2 {
+  font-size: 20px;
+  font-weight: 650;
+}
+.entry-content {
+  font-size: 15px;
+  margin: 6px 0;
+}
+.entry-footer {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--secondary);
+}
+
+/* ---------- Статья ---------- */
+
+.post-single {
+  background: color-mix(in srgb, var(--theme) 88%, transparent);
+  box-shadow: 0 0 0 28px color-mix(in srgb, var(--theme) 88%, transparent);
+}
+
+.post-title {
+  font-size: 34px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.post-meta,
+.breadcrumbs {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.breadcrumbs a { color: var(--mark); }
+
+.post-content {
+  font-size: 17px;
+  line-height: 1.7;
+}
+.post-content h2 {
+  font-size: 22px;
+  margin-top: 52px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--tertiary);
+}
+.post-content h2::before {
+  content: "△ ";
+  color: var(--mark);
+  font-size: 0.8em;
+}
+.post-content h3 { font-size: 18px; }
+
+.post-content a {
+  color: var(--mark);
   box-shadow: none;
   text-decoration: underline;
-  text-decoration-color: var(--tertiary);
-  text-underline-offset: 3px;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
-.post-content a:hover { text-decoration-color: var(--taiga-bright); }
+.post-content a:hover { text-decoration-style: solid; }
 
-.home-info .entry-content,
-.post-tags a:hover { color: var(--taiga-bright); }
-
-/* Карточки статей: зелёная полоска слева при наведении */
-.post-entry {
-  border-left: 3px solid transparent;
-  transition: border-color .2s, transform .2s;
+.post-content code {
+  color: var(--mark);
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 2px 5px;
+  border-radius: 3px;
 }
-.post-entry:hover {
-  border-left-color: var(--taiga);
-  transform: translateX(2px);
+.post-content pre code {
+  color: inherit;
+  display: block;
+  padding: 12px 16px;
 }
-
-/* Блоки кода */
-.post-content pre {
+.post-content pre,
+.post-content .highlight pre {
   border: 1px solid var(--border);
+  border-radius: 4px;
+}
+.post-content pre code,
+.post-content .highlight code {
+  font-size: 14px;
+  line-height: 1.55;
 }
 
-/* Цитаты */
 .post-content blockquote {
-  border-inline-start: 3px solid var(--taiga);
+  border-inline-start: 2px solid var(--mark);
+  color: var(--secondary);
 }
 
-/* Выделение текста */
+.post-content ul:has(input[type="checkbox"]) {
+  list-style: none;
+  padding-inline-start: 4px;
+}
+.post-content input[type="checkbox"] {
+  accent-color: var(--ridge);
+  margin-inline-end: 8px;
+}
+
+.toc {
+  background: none;
+  border: 1px dashed var(--tertiary);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.post-tags a {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: none;
+  border: 1px dashed var(--tertiary);
+  border-radius: 3px;
+}
+.post-tags a::before { content: "#"; color: var(--mark); }
+.post-tags a:hover { border-color: var(--mark); background: none; }
+
+/* ---------- Прочее ---------- */
+
+.footer {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
 ::selection {
-  background: var(--taiga);
-  color: #fff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .logo a::after { animation: none; }
-  .post-entry { transition: none; }
+  background: var(--mark);
+  color: var(--theme);
 }

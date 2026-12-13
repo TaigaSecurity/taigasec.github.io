@@ -1,5 +1,5 @@
-baseURL = "https://taigasec.github.io/"
-title = "TaigaSec"
+baseURL = "https://taigasecurity.github.io/"
+title = "taigasec"
 theme = "PaperMod"
 languageCode = "ru-RU"
 defaultContentLanguage = "ru"
@@ -12,7 +12,7 @@ enableRobotsTXT = true
   home = ["HTML", "RSS", "JSON"]   # JSON нужен для поиска
 
 [params]
-  description = "Кибербез из глубины Сибири: эксперименты с серверами, свои тулзы, CTF и разборы атак."
+  description = "Заметки про безопасность серверов, свои сканеры и CTF."
   author = "taigasec"
   defaultTheme = "dark"
   disableThemeToggle = false
@@ -28,12 +28,14 @@ enableRobotsTXT = true
   hideFooter = false
 
   [params.homeInfoParams]
-    Title = "taigasec >_"
-    Content = "Безопасность из глубины Сибири. Ставлю ловушки на серверы, пишу свои сканеры, разбираю CTF и объясняю сложное простыми словами."
+    Title = "Полевые заметки"
+    Content = """Пишу бэкенд, играю CTF и потихоньку ухожу в безопасность.
+
+Здесь заметки о том, что настраиваю и ломаю на своих серверах, и о сканере, который сейчас пишу."""
 
   [[params.socialIcons]]
     name = "github"
-    url = "https://github.com/taigasec"
+    url = "https://github.com/taigasecurity"
 
   [[params.socialIcons]]
     name = "telegram"
